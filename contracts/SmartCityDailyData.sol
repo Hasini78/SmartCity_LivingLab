@@ -3,7 +3,6 @@ pragma solidity ^0.8.20;
 
 contract SmartCityDailyData {
 
-    // admin (backend wallet)
     address public owner;
 
     constructor() {
@@ -15,51 +14,38 @@ contract SmartCityDailyData {
         _;
     }
 
-    struct DailyAggregate {
-        uint256 avgTemperature;
-        uint256 avgHumidity;
-        uint256 avgAQI;
-        uint256 avgWindSpeed;
-        uint256 totalPrecipitation;
-        uint256 timestamp; // start of day
-    }
-
-    event DailyDataStored(
-    string sensorId,
-    uint256 date,
-    uint256 timestamp
+    event DailyHashStored(
+        string sensorId,
+        uint256 date,
+        bytes32 dataHash,
+        uint256 timestamp
     );
 
-    // sensorId => date => DailyAggregate
-    mapping(string => mapping(uint256 => DailyAggregate)) private dailyData;
+    // sensorId => date => hash
+    mapping(string => mapping(uint256 => bytes32)) private dailyHashes;
 
-    // store daily aggregated data
-    function storeDailyData(
+    function storeDailyHash(
         string memory sensorId,
         uint256 date,
-        uint256 avgTemperature,
-        uint256 avgHumidity,
-        uint256 avgAQI,
-        uint256 avgWindSpeed,
-        uint256 totalPrecipitation
+        bytes32 dataHash
     ) external onlyOwner {
-        dailyData[sensorId][date] = DailyAggregate(
-            avgTemperature,
-            avgHumidity,
-            avgAQI,
-            avgWindSpeed,
-            totalPrecipitation,
+
+        require(dataHash != bytes32(0), "Invalid hash");
+
+        dailyHashes[sensorId][date] = dataHash;
+
+        emit DailyHashStored(
+            sensorId,
+            date,
+            dataHash,
             block.timestamp
         );
-
-        emit DailyDataStored(sensorId, date, block.timestamp);
     }
 
-    // get data for a sensor on a specific day
-    function getDailyData(
+    function getDailyHash(
         string memory sensorId,
         uint256 date
-    ) external view returns (DailyAggregate memory) {
-        return dailyData[sensorId][date];
+    ) external view returns (bytes32) {
+        return dailyHashes[sensorId][date];
     }
 }

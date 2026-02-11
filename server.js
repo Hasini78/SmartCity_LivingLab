@@ -10,6 +10,7 @@ import departmentRoutes from "./routes/departmentRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import sensorRoutes from "./routes/sensorRoutes.js";
 import sensorDataRoutes from "./routes/sensorDataRoutes.js";
+import dailyDataRoutes from "./routes/dailyDataRoutes.js";
 
 //cron job (auto-runs every 4 hrs)
 import "./config/cron.js";
@@ -29,6 +30,7 @@ app.use("/api/departments",departmentRoutes);
 app.use("/api/users",userRoutes);
 app.use("/api/sensors",sensorRoutes);
 app.use("/api/sensor-data",sensorDataRoutes);
+app.use("/api/daily-data",dailyDataRoutes);
 
 
 const PORT = process.env.PORT || 8100

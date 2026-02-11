@@ -1,0 +1,61 @@
+### Register User
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "testuser@example.com",
+  "password": "password123"
+}
+
+### Login User
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "password123"
+}
+
+### Insert data from VJIM sensor
+POST http://localhost:5000/api/sensor-data
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGI2MmM1YTZjN2IwZGU5YjQ2NTA5NSIsImlhdCI6MTc3MDc5MTExNCwiZXhwIjoxNzcwODc3NTE0fQ.z0waUyxFcc6UueO7AkkP5nMrjY_cQYipjTLdfd2Fw0g
+Content-Type: application/json
+
+{
+  "sensorId": "VJIM_01",
+  "temperature": 26,
+  "humidity": 64,
+  "airQuality": 40,
+  "windSpeed": 9,
+  "precipitation": 0.1
+}
+
+###
+
+### Insert data from SPORTS sensor
+POST http://localhost:5000/api/sensor-data
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGI2MmM1YTZjN2IwZGU5YjQ2NTA5NSIsImlhdCI6MTc3MDc5MTExNCwiZXhwIjoxNzcwODc3NTE0fQ.z0waUyxFcc6UueO7AkkP5nMrjY_cQYipjTLdfd2Fw0g
+Content-Type: application/json
+
+{
+  "sensorId": "SPORTS_01",
+  "temperature": 27,
+  "humidity": 61,
+  "airQuality": 38,
+  "windSpeed": 8,
+  "precipitation": 0
+}
+
+### Get last 50 readings for VJIM
+GET http://localhost:5000/api/sensor-data/VJIM_01
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGI2MmM1YTZjN2IwZGU5YjQ2NTA5NSIsImlhdCI6MTc3MDc5MTExNCwiZXhwIjoxNzcwODc3NTE0fQ.z0waUyxFcc6UueO7AkkP5nMrjY_cQYipjTLdfd2Fw0g
+
+### Aggregate Data
+POST http://localhost:5000/api/sensor-data/aggregate-test
+
+### Last 30 days
+GET http://localhost:5000/api/daily-data?days=30
+
+### All daily data
+GET http://localhost:5000/api/daily-data
